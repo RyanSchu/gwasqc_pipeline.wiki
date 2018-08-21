@@ -1,6 +1,6 @@
 # Missingness Filtering
 
-Missingness filtering is considering the first step of the pipeline. It consists of 5 additional substeps with an optional 0th step. Missingness Filtering follows the following route:
+Missingness filtering is the first step of the pipeline. It consists of 5 additional substeps with an optional 0th step. Missingness Filtering follows the following route:
 
 0. Optional prefiltering step for sample selection and for autosomal filtering 
 1. Determination of initial missingness benchmark
