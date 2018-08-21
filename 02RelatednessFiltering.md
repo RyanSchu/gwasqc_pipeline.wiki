@@ -1,0 +1,1 @@
+The purpose of relatedness filtering is to remove duplicate records and individuals who may be highly related. 
