@@ -1,6 +1,6 @@
 # Missingness Filtering
 
-Missingness filtering is the first step of the pipeline. It consists of 5 additional substeps with an optional 0th step. Missingness Filtering follows the following route:
+Missingness filtering is the first step of the pipeline. The goal of this step is to remove snps that are poorly genotyped. It consists of 5 additional substeps with an optional 0th step. Missingness Filtering follows the following route:
 
 0. Optional prefiltering step for sample selection and for autosomal filtering 
 1. Determination of initial missingness benchmark
@@ -9,6 +9,7 @@ Missingness filtering is the first step of the pipeline. It consists of 5 additi
 4. Plot generation and validation of call rate distribution
 5. Calculate and plot Hardy-Weinberg Equilibrium statistics
 
+Users can supply the genotyping threshold with the -gt option using and a number between zero and one. For example if one supplies `-gt 0.1` this would filter out snps that have a call rate of less than 90%. Since this step is fairly fast, it can easily be rerun multiple times supplying different genotyping thresholds in order to get a satisfactory result. The results of this step can be evaluated based on the missingness plots generated in the QCstats folder.
 
 ## Options
 Most if not all options used in this pipeline are shared by plink and their function can be expected to stay the same between them.
