@@ -21,3 +21,4 @@ The purpose of relatedness filtering is to remove duplicate records and individu
           directory where you'd like to send all your QC results. By Default ~/QC
       -r or --relatedness
           Relatedness threshold you'd like to filter by, a number zero to one. Will remove individuals who show identity by descent of greater than threshold.
+```
