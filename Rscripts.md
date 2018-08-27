@@ -1,4 +1,4 @@
-in addition to the three main shell scripts of this pipeline there exists 6 additional R scripts used for a variety of plotting and data analysis. The main scripts of this pipeline call each of these scripts and have appropriate flags to use them, so there is no need to run any R script independently. However, if one wishes to do so these scripts are outlined here. 
+In addition to the three main shell scripts of this pipeline there exists 6 additional R scripts used for a variety of plotting and data analysis. The main scripts of this pipeline call each of these scripts and have appropriate flags to use them, so there is no need to run any R script independently. However, if one wishes to do so these scripts are outlined here. 
 
 # AffyToRsid.R
 
@@ -13,4 +13,50 @@ This script is meant to help translate Affymetrix variant IDs to the rsID format
           Full path to the bim file containing the Affymetrix variant IDs to be translated
       --csv
           Full path to the annotated SNP csv file
+```
+# CallRateDistribution.R
+
+## Usage
+The purpose of this script is to generate call rate distribution histograms for validation of missingness filtering. The script produces a single pdf containing histograms comparing the call rate before and after missingness filtering. This script relies on built ins to the main shell script 01Missingness filtering so it has minimal utility outside of the pipeline.
+
+### Flags
+```
+      -t or --threshold
+          The call rate threshold that you have filtered by
+      --QCdir
+          The directory containing QC files
+```
+# heterozygosity.R
+## Usage
+The purpose of this script is to generate a list of individuals to remove from the experimental data. This includes duplicates and outlier individuals demonstrating a high level of relatedness.
+### Flags
+```
+      -r or --relatednesss
+          Threshold of relatedness used for filtering
+      --QCdir
+          The directory containing QC files
+```
+# hwe.R
+## Usage
+The purpose of this script is to generate hardy-weinburg equilibrium statistics. This includes a visual representation as will as a stats file
+### Flags
+```
+      --QCdir
+          The directory containing QC files
+```
+# ibd.R
+## Usage
+### Flags
+```
+      --QCdir
+          The directory containing QC files
+```
+# PCA.R
+## Usage
+### Flags
+```
+      
+          
+      
+          
 ```
