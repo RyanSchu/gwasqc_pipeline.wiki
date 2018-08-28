@@ -22,3 +22,14 @@ The purpose of relatedness filtering is to remove duplicate records and individu
       -r or --relatedness
           Relatedness threshold you'd like to filter by, a number zero to one. Will remove individuals who show identity by descent of greater than threshold.
 ```
+
+## Default Settings
+
+By default this script uses a set of bfiles generated in 01MissingnessFiltering named QCStep2. By default it filters out individuals demonstrating a coefficient of inbreeding, otherwise referred to as relatedness, greater than 0.25.
+
+**Complete Defaults**
+```
+BfileDefault=~/QC/QCStep2/QCStep2 
+OutputDirDefault=~/QC
+RelatednessDefault=0.25
+```
