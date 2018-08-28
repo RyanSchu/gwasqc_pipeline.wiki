@@ -29,3 +29,19 @@ Merge Hapmap performs multiple functions. As its name suggests it primary handle
       -pca 
           Number of principle components you would like to calculate
 ```
+
+## Defaults
+
+By default the pipeline does not run Affymetrix translation of the SNP IDs to rsIDs. It also filters snps by call rate of 0.01 and maf of 0.05. It default calculates 10 PCs
+
+**Complete Defaults**
+```
+AffymetrixAnnotationsDefault=~/GenomeWideSNP_6.na35.annot.csv
+BfileDefault=~/QC/QCStep5/QCStep5d/QCStep5d
+GenotypingThresholdDefault=0.01
+HapMapDirDefault=/home/wheelerlab2/Data/HAPMAP3_hg18/
+MafDefault=0.05
+OutputDirDefault=~/QC
+PCADefault=10
+RunAffeyDefault=F
+```
