@@ -5,4 +5,4 @@ The GWAS QC Pipeline consists of three main bash scripts as well as four associa
 2. Filtering out individuals that are duplicates or show high relatedness
 3. Merging sample data with a HapMap cohort
 
-Individual steps are constructed to be easily run multiple times at different thresholds.
+Individual steps are constructed to be easily run multiple times at different thresholds. The pipeline also has easily accessible defaults built in to each step. These defaults are always written at the top of each script after the shebang statement. If while running this pipeline you find you find yourself rewriting the same flags you should open the script with your preferred text editor and change these defaults to suit your needs
