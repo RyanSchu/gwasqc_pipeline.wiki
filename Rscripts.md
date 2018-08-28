@@ -28,7 +28,7 @@ The purpose of this script is to generate call rate distribution histograms for 
 ```
 # heterozygosity.R
 ## Usage
-The purpose of this script is to generate a list of individuals to remove from the experimental data. This includes duplicates and outlier individuals demonstrating a high level of relatedness.
+The purpose of this script is to generate a list of outliers for heterozygosity to be removed by later steps.
 ### Flags
 ```
       -r or --relatednesss
@@ -46,17 +46,27 @@ The purpose of this script is to generate hardy-weinburg equilibrium statistics.
 ```
 # ibd.R
 ## Usage
+The purpose of this script is to generate a list of individuals who demonstrate a high degree of relatedess
 ### Flags
 ```
+      --pihat
+          Inbreeding coefficient to filter by
       --QCdir
           The directory containing QC files
 ```
 # PCA.R
+Uses the eigenvector and eigenvalue files produced by plink pca to create skree and pca plots for the data
 ## Usage
 ### Flags
 ```
-      
-          
-      
-          
+      --fam
+          full path to the fam file youd like to use
+      --hapmapdir
+          directory where all the hapmap files are written
+      --outputdir
+          directory where you would like to output your plots
+      --val
+          full path to eigenvalue file
+      --vec
+          full path to eigenvector file
 ```
