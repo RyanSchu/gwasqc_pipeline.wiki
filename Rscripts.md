@@ -49,10 +49,13 @@ The purpose of this script is to generate hardy-weinburg equilibrium statistics.
 The purpose of this script is to generate a list of individuals who demonstrate a high degree of relatedess
 ### Flags
 ```
-      --pihat
+      --genome or -g
+          The .genome file produced by PLINK containing the IBD calculations
+      --outputdir or -o
+          The directory where you would like to write your output to
+      --pihat or -p
           Inbreeding coefficient to filter by
-      --QCdir
-          The directory containing QC files
+
 ```
 # PCA.R
 Uses the eigenvector and eigenvalue files produced by plink pca to create skree and pca plots for the data
