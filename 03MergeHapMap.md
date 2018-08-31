@@ -10,6 +10,8 @@ Merge Hapmap performs multiple functions. As its name suggests it primary handle
 
 
 ```
+      --affy
+          Flag signaling that SNPs are labelled in Affymetrix ID format as opposed to rsID format. An annotation file must be provided with this argument containing the Affy-rsID translations. This file is dependent on which chip was used for generation of microarray data and is provided by Affeymetrix. For example, the chip used to generate the test data for this pipeline can be accessed [here](https://www.thermofisher.com/order/catalog/product/901150?SID=srch-srp-901150).
       -b or --bfile 
           Path to the directory containing bim/bed/fam files as well as their shared prefix for ex /path/to/directory/prefix covers will use prefix.bim, prefix.bed, and prefix.fam
       --bim 
@@ -18,9 +20,9 @@ Merge Hapmap performs multiple functions. As its name suggests it primary handle
           Full path to the bed file you wish to use, used when bim/bed/fam do not share their prefix. For ex /path/to/file.bed
       --fam 
           Full path to the bim file you wish to use, used when bim/bed/fam do not share their prefix. For ex /path/to/file.fam
-      -gt or --genothreshold 
+      -g or --geno
           Genotyping call rate threshold used for filtering. By default uses a threshold of 0.01 in other words filters out snps that have a call rate <99%
-     -h  --hapmap) 
+      -h or --hapmap) 
           Full path to the directory containing hapmap bim/bed/fam files, assumes they are all in the same directory. Do not have to have to the same name
       --maf) 
           Minor allele frequency threshold, defines the minimum maf you'd like to filter by
@@ -32,11 +34,10 @@ Merge Hapmap performs multiple functions. As its name suggests it primary handle
 
 ## Defaults
 
-By default the pipeline does not run Affymetrix translation of the SNP IDs to rsIDs. It also filters snps by call rate of 0.01 and maf of 0.05. It default calculates 10 PCs
+By default the pipeline does not run Affymetrix translation of the SNP IDs to rsIDs. It also filters snps by call rate of 0.01 and maf of 0.05. By default it calculates 10 PCs
 
 **Complete Defaults**
 ```
-AffymetrixAnnotationsDefault=~/GenomeWideSNP_6.na35.annot.csv
 BfileDefault=~/QC/QCStep5/QCStep5d/QCStep5d
 GenotypingThresholdDefault=0.01
 HapMapDirDefault=/home/wheelerlab2/Data/HAPMAP3_hg18/
