@@ -39,13 +39,14 @@ Most if not all options used in this pipeline are shared by plink and their func
 
 ## Default Settings
 
-By default this pipeline will not perform Autosome filtering, nor will it perform the keep/remove individuals unless these flags are supplied. Of particular use to the user is the Bfile default. If the user wishes to perform multiple analyses on a particular set of bfiles this default can be changed to meet their needs.
+By default this pipeline will not perform Autosome filtering, nor will it perform the keep/remove individuals unless these flags are supplied. Of particular use to the user is the Bfile default. If the user wishes to perform multiple analyses on a particular set of bfiles this default can be changed to meet their needs. By default hwe minimum is set to .0001.
 
 **Complete Defaults**
 ```
 AutosomeDefault=False
 BfileDefault=/home/wheelerlab2/Data/MESA_dbGaP_55081/phg000071.v2.NHLBI_SHARE_MESA.genotype-calls-matrixfmt.c1/SHARE_MESA_c1
 GenotypingThresholdDefault=0.01
+HWEpvalDefault=0.0001
 OutputDirDefault=~/QC
 PrefilterDefault=none
 ```
