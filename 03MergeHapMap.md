@@ -1,5 +1,6 @@
-Merge Hapmap performs multiple functions. As its name suggests it primary handles merging our sample data with a hapmap population for pca. Understandably then, it also runs pca but before these the merge script also creates the bfile set based on our relatedness threshold. This script has seven parts.
+Merge Hapmap performs multiple functions. As its name suggests it primary handles merging our sample data with a hapmap population for pca. Understandably then, it also runs pca but before these the merge script also creates the bfile set based on our relatedness threshold. This script has seven parts as well as an optional prefiltering step. Step 0 is meant to provide flexibility on removing heterozygous outliers from your data set.
 
+0. Optionally remove heterozygous outliers.
 1. Create new bfiles based on whatever relatedness threshold you decided
 2. An optional Liftover step, depending if your hapmap build is out of date or not.
 3. Create an initial merge of hapmap, determining what snps are missing
@@ -28,6 +29,8 @@ Merge Hapmap performs multiple functions. As its name suggests it primary handle
           Minor allele frequency threshold, defines the minimum maf you'd like to filter by
       -o or --output 
           Directory where you'd like to send all your QC results. By Default ~/QC
+      -r or  --remove
+          When provided with a list of individuals, will remove these individuals and make new bfiles without them. In particular, this is used to optioanlly remove heterozygous outliers from the data set.
       -pca 
           Number of principle components you would like to calculate
 ```
