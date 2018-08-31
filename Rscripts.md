@@ -41,7 +41,11 @@ The purpose of this script is to generate a list of outliers for heterozygosity 
 The purpose of this script is to generate hardy-weinburg equilibrium statistics. This includes a visual representation as will as a stats file
 ### Flags
 ```
-      --QCdir
+      --hwe
+          Full path to the plink .hwe file to be analyzed
+      -t or --tag
+          label for this particular analysis
+      -o or --outputdir
           The directory containing QC files
 ```
 # ibd.R
@@ -64,9 +68,9 @@ Uses the eigenvector and eigenvalue files produced by plink pca to create skree 
 ```
       --fam
           full path to the fam file youd like to use
-      --hapmapdir
+      --hapmapdir or -h
           directory where all the hapmap files are written
-      --outputdir
+      --outputdir or -o
           directory where you would like to output your plots
       --val
           full path to eigenvalue file
