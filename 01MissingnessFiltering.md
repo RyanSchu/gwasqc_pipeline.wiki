@@ -7,7 +7,8 @@ Missingness filtering is the first step of the pipeline. The goal of this step i
 2. Create new bfiles based on missingness threshold
 3. Determine new missingness status after filtering
 4. Plot generation and validation of call rate distribution
-5. Calculate and plot Hardy-Weinberg Equilibrium statistics
+5. Calculate and plot Hardy-Weinberg Equilibrium statistics pre filtering
+6. Filter bfiles by hwe pvalues and recalculate statistics.
 
 Users can supply the genotyping threshold with the -gt option using and a number between zero and one. For example if one supplies `-gt 0.1` this would filter out snps that have a call rate of less than 90%. Since this step is fairly fast, it can easily be rerun multiple times supplying different genotyping thresholds in order to get a satisfactory result. The results of this step can be evaluated based on the missingness plots generated in the QCstats folder.
 
@@ -24,10 +25,12 @@ Most if not all options used in this pipeline are shared by plink and their func
           Full path to the bed file you wish to use, used when bim/bed/fam do not share their prefix. For ex /path/to/file.bed
       --fam 
           Full path to the bim file you wish to use, used when bim/bed/fam do not share their prefix. For ex /path/to/file.fam
+      -g or --geno
+          Genotyping call rate threshold used for filtering. By default uses a threshold of 0.01 in other words filters out snps that have a call rate <99%
+      -h or --hwe
+          Minimum threshold for filtering by hardy weinburg statistics by p-value. Note that this performs the plink equivalent of --hardy --hwe [p-val] midp. This filter can remain relatively low as serious genotyping errors often yield extreme p-values like 1e-50. The default is currently set to be .0001
       -k or --keep 
           Flag used for prefiltering. List of individuals you would like to keep. mutually exclusive with remove flag.
-      -gt or --genothreshold 
-          Genotyping call rate threshold used for filtering. By default uses a threshold of 0.01 in other words filters out snps that have a call rate <99%
       -o or --output 
           directory where you'd like to send all your QC results. Bey Default ~/QC
       -r or --remove
