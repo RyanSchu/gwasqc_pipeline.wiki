@@ -1,11 +1,13 @@
-The purpose of relatedness filtering is to remove duplicate records and individuals who may be highly related. Relatedness filtering consists of five basic parts:
+The purpose of relatedness filtering is to remove duplicate records and individuals who may be highly related. Relatedness filtering consists of six basic parts:
 
 1. Creates a pruned list of SNP IDs
-2. filter pruned SNPs by relatedness
-3. Check the heterozygosity of unfiltered samples
-4. Filter out duplicate and related samples
-5. Regenerate heterozygosity estimates from filtered samples for validation
+2. Determine the relatedness of samples
+3. Generate a list of samples to remove by relatedness
+4. LD prune samples
+5. optionally remove duplicate or related samples
+6. Regenerate heterozygosity estimates from filtered samples for validation
 
+The ability to remove samples based on relatedness has been created as optional because some sample groups may be too small to remove a large number of individuals based on cryptic relatedness, in which case samples will simply be LD pruned and heterozygous outliers will be noted.
 ## Options
 
 ```
