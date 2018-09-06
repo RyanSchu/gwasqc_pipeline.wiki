@@ -1,6 +1,6 @@
 Merge Hapmap performs multiple functions. As its name suggests it primary handles merging our sample data with a hapmap population for pca. Understandably then, it also runs pca but before these the merge script also creates the bfile set based on our relatedness threshold. This script has seven parts as well as an optional prefiltering step. Step 0 is meant to provide flexibility on removing heterozygous outliers from your data set.
 
-0. Optionally remove heterozygous outliers.
+0. Optionally remove outliers and/or translate snp IDs to rsID format
 1. Create new bfiles based on whatever relatedness threshold you decided
 2. An optional Liftover step, depending if your hapmap build is out of date or not.
 3. Create an initial merge of hapmap, determining what snps are missing
@@ -12,7 +12,7 @@ Merge Hapmap performs multiple functions. As its name suggests it primary handle
 
 ```
       --affy
-          Flag signaling that SNPs are labelled in Affymetrix ID format as opposed to rsID format. An annotation file must be provided with this argument containing the Affy-rsID translations. This file is dependent on which chip was used for generation of microarray data and is provided by Affeymetrix. For example, the chip used to generate the test data for this pipeline can be accessed [here](https://www.thermofisher.com/order/catalog/product/901150?SID=srch-srp-901150).
+          Flag signaling that snp IDs are not in rsID format and must be translated. Originally implemented to translate the affymetrix format to rsID format, it is now more universally applied to translate all SNP ID's to rsID format. This relies on the use of a summarystatistics.txt file which contains information on the chromosome and locus of all snps being translated. SNPs that cannot be translated maintain their original untranslated name.
       -b or --bfile 
           Path to the directory containing bim/bed/fam files as well as their shared prefix for ex /path/to/directory/prefix covers will use prefix.bim, prefix.bed, and prefix.fam
       --bim 
@@ -23,9 +23,9 @@ Merge Hapmap performs multiple functions. As its name suggests it primary handle
           Full path to the bim file you wish to use, used when bim/bed/fam do not share their prefix. For ex /path/to/file.fam
       -g or --geno
           Genotyping call rate threshold used for filtering. By default uses a threshold of 0.01 in other words filters out snps that have a call rate <99%
-      -h or --hapmap) 
+      -h or --hapmap
           Full path to the directory containing hapmap bim/bed/fam files, assumes they are all in the same directory. Do not have to have to the same name
-      --maf) 
+      --maf
           Minor allele frequency threshold, defines the minimum maf you'd like to filter by
       -o or --output 
           Directory where you'd like to send all your QC results. By Default ~/QC
