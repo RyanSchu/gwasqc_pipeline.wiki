@@ -9,7 +9,11 @@ Merge Hapmap performs multiple functions. As its name suggests it primary handle
 6. Filter your merged files based on genotyping rate and minor allele frequency
 7. Run PCA
 
-
+## Example
+```
+~/gwasqc_pipeline/shellscripts/03MergeHapMap -h ~/HAPMAP3_hg18/ --affy /home/peter/AA_GAIN_SCZ/summarystatistics.txt -b ~/QC/relatedness_steps/05without_relateds 
+```
+## Complete Options
 ```
       --affy
           Flag signaling that snp IDs are not in rsID format and must be translated. Originally implemented to translate the affymetrix format to rsID format, it is now more universally applied to translate all SNP ID's to rsID format. This relies on the use of a summarystatistics.txt file which contains information on the chromosome and locus of all snps being translated. SNPs that cannot be translated maintain their original untranslated name.
