@@ -5,6 +5,13 @@ The GWAS QC Pipeline consists of three main bash scripts as well as six associat
 2. Filtering out individuals that are duplicates or show a high degree of relatedness
 3. Merging sample data with a HapMap cohort and calculating principle components
 
+## Reuirements
+* Plink [v1.90b4.4] (https://www.cog-genomics.org/plink/1.9/)
+* argparse [R package](https://cran.r-project.org/web/packages/argparse/argparse.pdf)
+* dplyr [R package](https://cran.r-project.org/web/packages/dplyr/dplyr.pdf)
+* tidyr [R package](https://cran.r-project.org/web/packages/tidyr/tidyr.pdf)
+* ggplot [R package](https://cran.r-project.org/web/packages/ggplot2/ggplot2.pdf)
+
 ## Principles of Design
 The goal of this pipeline was for each step to be highly reusable. As gwas data tends to be highly variable, this necessitates that this pipeline maintain a high degree of flexibility. As such it has been broken into three parts, each with their own unique flags to easily run quality control in as few as three lines of code.
 
