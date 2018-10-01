@@ -1,6 +1,6 @@
-Merge Hapmap performs multiple functions. As its name suggests it primary handles merging our sample data with a hapmap population for pca. Understandably then, it also runs pca but before these the merge script also creates the bfile set based on our relatedness threshold. This script has seven parts as well as an optional prefiltering step. Step 0 is meant to provide flexibility on removing heterozygous outliers from your data set.
+Merge Hapmap performs multiple functions. As its name suggests it primary handles merging our sample data with a hapmap population for pca. Understandably then, it also runs pca but before these the merge script also creates the bfile set based on our relatedness threshold. This script has seven parts as well as an optional prefiltering step. Step 0 is meant to provide flexibility on removing heterozygous outliers from your data set. 
 
-0. Optionally remove outliers and/or translate snp IDs to rsID format
+0. Optionally remove outliers, translate snp IDs to rsID format, and/or perform liftover
 1. Create new bfiles based on whatever relatedness threshold you decided
 2. An optional Liftover step, depending if your hapmap build is out of date or not.
 3. Create an initial merge of hapmap, determining what snps are missing
@@ -8,6 +8,8 @@ Merge Hapmap performs multiple functions. As its name suggests it primary handle
 5. Merge again without the missing snps
 6. Filter your merged files based on genotyping rate and minor allele frequency
 7. Run PCA
+
+Please note the importance of optional step zero. While it is not always necessary to remove samples, it should always be considered necessary to translate snp IDs. While step says translation must be to rsID, in reality that is not the case. What's most important is that SNP IDs are the same format between reference population and experimental population (That is, between the populations we are merging together.)
 
 ## Example
 ```
