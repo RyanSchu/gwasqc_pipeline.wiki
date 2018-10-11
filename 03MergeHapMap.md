@@ -22,6 +22,8 @@ Please be aware that the affy option has a limited scope. While it will likely w
 ```
       --affy
           Flag signaling that snp IDs are not in rsID format and must be translated. Originally implemented to translate the affymetrix format to rsID format, it is now more universally applied to translate all SNP ID's to rsID format. This relies on the use of a summarystatistics.txt file which contains information on the chromosome and locus of all snps being translated. SNPs that cannot be translated maintain their original untranslated name.
+      --autosome or -a
+          After merging with the reference population and after LD pruning, the pipeline optionally filters the snps down to those located on the 22 human autosomes. This flag is the equivalent of the PLINK command --chr 1-22.
       -b or --bfile 
           Path to the directory containing bim/bed/fam files as well as their shared prefix for ex /path/to/directory/prefix covers will use prefix.bim, prefix.bed, and prefix.fam
       --bim 
