@@ -11,7 +11,7 @@ The GWAS QC Pipeline consists of three main bash scripts as well as six associat
 * dplyr [R package](https://cran.r-project.org/web/packages/dplyr/dplyr.pdf)
 * tidyr [R package](https://cran.r-project.org/web/packages/tidyr/tidyr.pdf)
 * ggplot [R package](https://cran.r-project.org/web/packages/ggplot2/ggplot2.pdf)
-* devtools [R package](https://cran.r-project.org/web/packages/devtools/index.html)
+
 ## Principles of Design
 The goal of this pipeline was for each step to be highly reusable. As gwas data tends to be highly variable, this necessitates that this pipeline maintain a high degree of flexibility. As such it has been broken into three parts, each with their own unique flags to easily run quality control in as few as three lines of code.
 
