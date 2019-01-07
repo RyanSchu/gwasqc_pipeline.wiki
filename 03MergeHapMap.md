@@ -38,7 +38,7 @@ Please be aware that the affy option has a limited scope. While it will likely w
       -g or --geno
           Genotyping call rate threshold used for filtering. By default uses a threshold of 0.01 in other words filters out snps that have a call rate <99%
       -h or --hapmap
-          Full path to the directory containing hapmap bim/bed/fam files, assumes they are all in the same directory. Do not have to have to the same name
+          Full path to the directory containing hapmap bim/bed/fam files, assumes they are all in the same directory and that this directory contains only one unique set of bed/bim/fam files. Do not have to have to the same name. May throw an error or generate incorrect files if there exists more than one unique bed/bim/bam file in this directory.
       --liftover
           Calls the liftover.py script to perform liftover and synchonize the files prior to any of the rest of the script.
       --maf
