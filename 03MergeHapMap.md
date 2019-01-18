@@ -11,10 +11,17 @@ Merge Hapmap performs multiple functions. As its name suggests it primary handle
 
 Please note the importance of optional step zero. While it is not always necessary to remove samples, it should always be considered necessary to translate snp IDs. While step says translation must be to rsID, in reality that is not the case. What's most important is that SNP IDs are the same format between reference population and experimental population (That is, between the populations we are merging together.) RsIDs are simply and currently the most common format.
 
+**Not on merge population**
+
+Depending on the ancestry of your experimental population, consider using alternative reference files for the merge. The standard hapmap CEU-YRI-ASN population is appropriate for most populations. For Hispanic/Latino populations it has been found that a combination of Iberian, native american, and yoruban (IBS-NAT-YRI) references is more appropriate. These reference files in hg18 can be found on `wheelerlab1:/home/ryan/alternative_merge_files`
+
 **Note on the PCA** 
-Please be aware that the PCs generated from this process is based on the merged population and not on the original experimental population. These PCs are suitable for estimating degree of genetic admixture but may not necessarily be suitable for other applications.
+
+Please be aware that the PCs generated from this process is based on the merged population and not on the original experimental population. These PCs are suitable for estimating degree of genetic admixture but may not necessarily be suitable for other applications. To compensate the script now generates PCA for the unmerged population which is appropriate for other applicaitons.
+
 
 **Note on the affy option**
+
 Please be aware that the affy option has a limited scope. While it will likely work with the test data and with affymetrix IDs in general, this may not always be the case. Because of the variety of variant IDs and mapping files it is not feasible to code for all possible translations in this pipeline. For best results the user should translate the IDs themselves to their desired format. Feel free to contact the developer for tips in this regard.
 
 ## Example
