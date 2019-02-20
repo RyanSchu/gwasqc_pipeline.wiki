@@ -64,7 +64,7 @@ The purpose of this script is to plot the identity by descent of the sample popu
 ```
 # illumina_to_lgen.R
 ## Usage
-
+Convert illumina format genotype file to plink supported lgen and map file
 ### Flags
 ```
       --illumina
