@@ -62,9 +62,21 @@ The purpose of this script is to plot the identity by descent of the sample popu
       --outputdir or -o
           The directory where you would like to write your output to
 ```
-# PCA.R
-Uses the eigenvector and eigenvalue files produced by plink pca to create skree and pca plots for the data
+# illumina_to_lgen.R
 ## Usage
+
+### Flags
+```
+      --illumina
+          file path of the illumina FinalReport.txt
+      -o or --out
+          use as in plink. Accepts input as output prefix including the full path, file name, and no file extensions.
+      --skip
+          Input file may have one or more lines preceding the header. Input is the number of lines to skip before there is a header. Default is 9, based on the file used to test this.
+```
+# PCA.R
+## Usage
+Uses the eigenvector and eigenvalue files produced by plink pca to create skree and pca plots for the data
 ### Flags
 ```
       --fam
