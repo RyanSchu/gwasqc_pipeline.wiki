@@ -13,3 +13,11 @@ plink --lfile example_out_prefix --out new_example_out --recode
 #convert ped and map to bed/bim/fam
 plink --file new_example_out --make-bed --out final_example_out
 ```
+
+### Example: Dosage format to bed/bim/fam
+Dosage format as in the input of predixcan. Requires [plink2](https://www.cog-genomics.org/plink/2.0/input#PLINK%201%20dosage). You must also specify a sample information file with --fam/--psam, which can be easily spoofed.
+
+```
+awk -F'\t' '{print $1,$2,0,0,0,0}' samples.txt > spoofed.fam
+plink --import-dosage example.dosage.txt.gz skip0=1 skip1=1 chr-col-num=1 pos-col-num=3 noheader format=1 --make-bed --out example_prefix_out --psam spoofed.fam
+```
