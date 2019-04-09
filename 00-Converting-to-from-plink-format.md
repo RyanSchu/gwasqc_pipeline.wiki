@@ -31,3 +31,9 @@ for this example please use the script provided by the Im lab's PredictDb Pipeli
 ```
 python convert_plink_to_dosage.py --bfile prefix1 --plink --plink-binary /usr/local/bin/plink --out prefix2
 ```
+### Convert plink to vcf
+Plink processes files relatively quickly. I have found that it is often easiest to place files in plink format and then use plink to create vcf files. To make a vcf out of plink files simply use the following:
+```
+plink --bfile example --recode vcf --out example_out
+```
+Please be aware of the exceptions and handling of vcf files under plink and check the [plink --recode documentation](https://www.cog-genomics.org/plink/1.9/data). For example you may wish to use --recode vcf-iid or vcf-fid rather than --recode vcf.
