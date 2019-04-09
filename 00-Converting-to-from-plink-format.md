@@ -21,3 +21,13 @@ Dosage format as in the input of predixcan. Requires [plink2](https://www.cog-ge
 awk -F'\t' '{print $1,$2,0,0,0,0}' samples.txt > spoofed.fam
 plink --import-dosage example.dosage.txt.gz skip0=1 skip1=1 chr-col-num=1 pos-col-num=3 noheader format=1 --make-bed --out example_prefix_out --psam spoofed.fam
 ```
+
+## Converting From plink format
+It is not uncommon to need to convert plink format items into other formats such as vcf. There are many such scripts already available to this end and plink itself has many built ins that accomplish this. This wiki will not go over all examples extensively but will provide a few useful examples.
+
+
+### Bed/Bim/Fam to dosage
+for this example please use the script provided by the Im lab's PredictDb Pipeline ([x](https://github.com/hakyimlab/PrediXcan/blob/master/Software/convert_plink_to_dosage.py)). It only needs three inputs: the full path and prefix to your binary files, the full path to the plink install, and the full path and prefix to the file output.
+```
+python convert_plink_to_dosage.py --bfile prefix1 --plink --plink-binary /usr/local/bin/plink --out prefix2
+```
